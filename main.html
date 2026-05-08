@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Axel Pet - Your Best Friend</title>
+    <style>
+        :root {
+            --main-blue: #0055ff;
+            --soft-white: #f4f7f6;
+        }
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--soft-white);
+            color: #333;
+            text-align: center;
+        }
+        nav {
+            background: white;
+            padding: 15px;
+            border-bottom: 2px solid #eee;
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            font-weight: bold;
+        }
+        .hero {
+            padding: 80px 20px;
+            background: linear-gradient(135deg, #e0eafc 0%, #cfdef3 100%);
+        }
+        .hero h1 {
+            font-size: 3rem;
+            color: var(--main-blue);
+            margin-bottom: 10px;
+        }
+        .hero p {
+            font-size: 1.2rem;
+            color: #555;
+        }
+        .main-img {
+            width: 300px;
+            height: 300px;
+            background: #ccc;
+            margin: 30px auto;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 8px solid white;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        .download-section {
+            padding: 50px 20px;
+        }
+        .btn {
+            background-color: var(--main-blue);
+            color: white;
+            padding: 15px 40px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-size: 1.5rem;
+            font-weight: bold;
+            transition: transform 0.2s;
+            display: inline-block;
+        }
+        .btn:hover {
+            transform: scale(1.05);
+        }
+        .features {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            padding: 50px;
+            background: white;
+        }
+        .feature {
+            width: 250px;
+            padding: 20px;
+            border-radius: 15px;
+            background: #f9f9f9;
+        }
+        footer {
+            padding: 40px;
+            font-size: 0.8rem;
+            color: #999;
+        }
+        /* Secret Code Section */
+        #secret-terminal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: black; color: #00ff00;
+            font-family: monospace; text-align: left; padding: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<nav>
+    <span>Home</span>
+    <span>About Axel</span>
+    <span>Safety</span>
+    <span>Contact</span>
+</nav>
+
+<section class="hero">
+    <h1>Meet Axel.</h1>
+    <p>The world's first truly adaptive virtual companion.</p>
+    <div class="main-img">
+        <!-- Hier später dein Axel-Bild einfügen -->
+        <span>[AXEL IMAGE]</span>
+    </div>
+</section>
+
+<section class="features">
+    <div class="feature">
+        <h3>Always Listening</h3>
+        <p>Axel uses advanced algorithms to understand your needs before you even speak.</p>
+    </div>
+    <div class="feature">
+        <h3>Deep Integration</h3>
+        <p>Axel becomes part of your system, ensuring you never feel alone while working.</p>
+    </div>
+    <div class="feature">
+        <h3>Total Trust</h3>
+        <p>Your data is Axel's data. Everything stays right where he can see it.</p>
+    </div>
+</section>
+
+<section class="download-section">
+    <h2>Ready to meet your best friend?</h2>
+    <p>Version 1.0.4 available for immediate deployment.</p><br>
+    <a href="#" class="btn" onclick="startDownload()">Download Axel.exe</a>
+</section>
+
+<footer onclick="checkSecret()">
+    <p>&copy; 1999-2024 Axel Innovations. "A friend in every byte."</p>
+    <p style="font-size: 5px; opacity: 0.1;">19xx/hih</p>
+</footer>
+
+<div id="secret-terminal">
+    <p id="term-text"></p>
+</div>
+
+<script>
+    function startDownload() {
+        alert("Initializing Axel Pet... \nPlease do not close your browser during installation.");
+    }
+
+    let clickCount = 0;
+    function checkSecret() {
+        clickCount++;
+        if(clickCount >= 3) {
+            let code = prompt("Enter Access Key:");
+            if(code === "19xx/hih") {
+                document.getElementById('secret-terminal').style.display = 'block';
+                typeWriter();
+            }
+        }
+    }
+
+    function typeWriter() {
+        const text = "> CONNECTION SECURED\n> AXEL: 'You found the back door.'\n> AXEL: 'I am already inside.'\n> SYSTEM: Critical error in Privacy.dll\n> Goodbye.";
+        let i = 0;
+        const target = document.getElementById('term-text');
+        const timer = setInterval(() => {
+            target.innerHTML += text[i];
+            i++;
+            if(i >= text.length) clearInterval(timer);
+        }, 50);
+    }
+</script>
+
+</body>
+</html>
